@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Song Yuhan's Cute Space 🦖🥚</title>
+    <style>
+        :root {
+            --nailong-yellow: #FFD93D;
+            --eggy-pink: #FF8AAE;
+            --soft-blue: #9ADCFF;
+            --white: #ffffff;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            background-color: #FFF9DE;
+            font-family: 'Segoe UI', "Microsoft YaHei", sans-serif;
+            color: #555;
+            overflow-x: hidden;
+            cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32"><text y="24" font-size="24">🥚</text></svg>'), auto;
+        }
+
+        /* 漂浮背景动画 */
+        .bg-blobs {
+            position: fixed; width: 100%; height: 100%; z-index: -1; overflow: hidden;
+        }
+        .blob {
+            position: absolute; background: white; border-radius: 50%; opacity: 0.6;
+            animation: float 10s infinite ease-in-out;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-100px) scale(1.2); }
+        }
+
+        /* 顶部欢迎区 */
+        .header {
+            height: 60vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: linear-gradient(180deg, var(--nailong-yellow), #FFF9DE);
+            border-bottom-left-radius: 100px;
+            border-bottom-right-radius: 100px;
+        }
+
+        .header h1 {
+            font-size: 3.5rem;
+            color: #FF8E00;
+            text-shadow: 4px 4px 0px white;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {transform: translateY(0);}
+            40% {transform: translateY(-20px) rotate(5deg);}
+            60% {transform: translateY(-10px) rotate(-5deg);}
+        }
+
+        /* 内容容器 */
+        .container { max-width: 800px; margin: -50px auto 50px; padding: 20px; }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 30px;
+            box-shadow: 0 10px 0px rgba(0,0,0,0.05);
+            margin-bottom: 30px;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 4px solid transparent;
+        }
+
+        .card:hover {
+            transform: scale(1.03) rotate(1deg);
+            border-color: var(--eggy-pink);
+        }
+
+        h2 { color: var(--eggy-pink); margin-bottom: 15px; display: flex; align-items: center; gap: 10px; }
+
+        /* 爱好展示区 */
+        .hobbies { display: flex; gap: 15px; flex-wrap: wrap; }
+        .hobby-tag {
+            background: var(--soft-blue);
+            padding: 10px 20px;
+            border-radius: 50px;
+            color: white;
+            font-weight: bold;
+        }
+
+        /* 盲盒互动按钮 */
+        .box-btn {
+            background: var(--eggy-pink);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 5px 0px #D85C7F;
+            transition: 0.2s;
+            display: block;
+            margin: 20px auto;
+        }
+        .box-btn:active { transform: translateY(5px); box-shadow: none; }
+
+        /* 底部 */
+        footer { text-align: center; padding: 40px; color: #aaa; font-size: 0.9rem; }
+
+        /* 手机端适配 */
+        @media (max-width: 600px) {
+            .header h1 { font-size: 2.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-blobs" id="bg"></div>
+
+    <header class="header">
+        <div style="font-size: 5rem;">🦖</div>
+        <h1>SONG YUHAN</h1>
+        <p style="font-weight: bold; color: #888;">超级可爱的奶龙与蛋仔派对选手</p>
+    </header>
+
+    <div class="container">
+        <section class="card">
+            <h2>✨ 关于 Yuhan</h2>
+            <p>你好呀！这里是 Yuhan 的快乐自留地。我是一个喜欢收集快乐、捕捉美好的女生。在这里，只有奶龙的治愈和蛋仔派对的欢笑！</p>
+        </section>
+
+        <section class="card">
+            <h2>🥚 蛋仔派对小队</h2>
+            <p>“搞快点搞快点！” 蛋仔世界里最灵活的选手就是我啦。喜欢和朋友们一起勇闯关卡，如果你也玩蛋仔，记得叫我一起派对！</p>
+            <div class="hobbies" style="margin-top: 15px;">
+                <span class="hobby-tag"># 盲盒高手</span>
+                <span class="hobby-tag" style="background: #FFB319;"># 奶龙粉丝</span>
+                <span class="hobby-tag" style="background: #FF8AAE;"># 蛋仔迷</span>
+            </div>
+        </section>
+
+        <section class="card" style="text-align: center;">
+            <h2>🎁 每日好心情盲盒</h2>
+            <p>点击按钮，抽取今天的专属好运吧！</p>
+            <button class="box-btn" onclick="openBox()">点我开启</button>
+            <div id="result" style="margin-top: 20px; font-weight: bold; color: #FF8E00;"></div>
+        </section>
+    </div>
+
+    <footer>
+        <p>Made with 💖 for Song Yuhan</p>
+    </footer>
+
+    <script>
+        // 生成背景气泡
+        const bg = document.getElementById('bg');
+        for (let i = 0; i < 15; i++) {
+            const blob = document.createElement('div');
+            blob.className = 'blob';
+            const size = Math.random() * 100 + 50 + 'px';
+            blob.style.width = size;
+            blob.style.height = size;
+            blob.style.left = Math.random() * 100 + '%';
+            blob.style.top = Math.random() * 100 + '%';
+            blob.style.animationDelay = Math.random() * 5 + 's';
+            bg.appendChild(blob);
+        }
+
+        // 盲盒逻辑
+        const wishes = [
+            "今天你比奶龙还要治愈喔！🦖",
+            "蛋仔派对，你是全场最靓的蛋！🥚",
+            "送你一个隐藏款好运！✨",
+            "生活要像蛋仔一样，跌倒了也要弹起来！",
+            "保持可爱，你是最棒的 Yuhan！💖",
+            "今天会遇到像奶龙一样可爱的惊喜！"
+        ];
+
+        function openBox() {
+            const resultDiv = document.getElementById('result');
+            const randomWish = wishes[Math.floor(Math.random() * wishes.length)];
+            resultDiv.style.opacity = 0;
+            setTimeout(() => {
+                resultDiv.innerText = randomWish;
+                resultDiv.style.opacity = 1;
+                createHeart();
+            }, 100);
+        }
+
+        // 点击爆出爱心互动
+        function createHeart() {
+            for (let i = 0; i < 10; i++) {
+                const heart = document.createElement('div');
+                heart.innerText = ['🦖','🥚','💖','✨'][Math.floor(Math.random()*4)];
+                heart.style.position = 'fixed';
+                heart.style.left = '50%';
+                heart.style.top = '70%';
+                heart.style.fontSize = '2rem';
+                heart.style.pointerEvents = 'none';
+                heart.style.zIndex = '9999';
+                document.body.appendChild(heart);
+
+                const angle = Math.random() * Math.PI * 2;
+                const velocity = Math.random() * 10 + 5;
+                let x = 0, y = 0;
+                
+                const timer = setInterval(() => {
+                    x += Math.cos(angle) * velocity;
+                    y += Math.sin(angle) * velocity;
+                    heart.style.transform = `translate(${x}px, ${y}px)`;
+                    heart.style.opacity = (heart.style.opacity || 1) - 0.02;
+                    if (heart.style.opacity <= 0) {
+                        clearInterval(timer);
+                        heart.remove();
+                    }
+                }, 20);
+            }
+        }
+    </script>
+</body>
+</html>
